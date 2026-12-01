@@ -159,7 +159,7 @@ section { padding: 72px 0; }
 
 /* wiring */
 .paper { background: #ffffff; color: #17142e; border-radius: 18px; padding: 20px; overflow-x: auto; }
-.paper svg { min-width: 760px; width: 100%; height: auto; display: block; }
+.paper svg, .paper img { width: 100%; height: auto; display: block; border-radius: 10px; }
 .wire-grid { display: grid; grid-template-columns: 1.2fr 0.8fr 0.8fr; gap: 20px; margin-top: 20px; }
 .wire-grid .card { gap: 12px; }
 .wire-grid ol { margin: 0; padding-left: 22px; display: grid; gap: 10px; color: var(--soft); font-size: 15.5px; }
@@ -177,7 +177,23 @@ section { padding: 72px 0; }
 .small { font-size: 13.5px; color: var(--dim); }
 .credit { margin: 10px 4px 0; font-size: 12.5px; }
 .credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-@media (max-width: 960px) { .wire-grid { grid-template-columns: 1fr; } }
+.wiring-option { margin-top: 28px; display: grid; gap: 14px; }
+.wiring-option:first-of-type { margin-top: 0; }
+.wiring-option-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.wiring-option-head h3 { font-size: clamp(20px, 2.4vw, 26px); margin: 0; }
+.opt-badge { display: inline-block; font: 700 11.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+.opt-badge.rec { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); }
+.opt-badge.alt { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.45); }
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pc-box { background: var(--panel); border: 1px solid var(--line-bright); border-radius: 14px; padding: 16px 20px; }
+.pc-box.pros { border-top: 3px solid #10b981; }
+.pc-box.cons { border-top: 3px solid #f59e0b; }
+.pc-box h4 { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; font-family: var(--mono); }
+.pc-box.pros h4 { color: #34d399; }
+.pc-box.cons h4 { color: #fbbf24; }
+.pc-box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--soft); font-size: 14.5px; line-height: 1.45; }
+.pc-box ul b { color: var(--text); }
+@media (max-width: 960px) { .wire-grid, .pros-cons { grid-template-columns: 1fr; } }
 
 /* coming soon */
 .soon { background: var(--raised); border: 1px solid var(--line-bright); border-radius: 22px; padding: 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
@@ -491,195 +507,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <p class="lead">Four wires and a power plug. The coin slot talks to the PC through a USB-to-RS232 adapter's control pins, so no extra board is needed.</p>
     </div>
     <div class="paper">
-      <svg viewBox="0 0 1200 1100" role="img" aria-labelledby="wd-t wd-d">
-        <title id="wd-t">Coin slot wiring diagram</title>
-        <desc id="wd-d">Photos of the real parts with the wires drawn between them. A spare Molex plug from the PC's own power supply (inside the PC) gives the coin slot DC12V (red, from the Molex's yellow hole) and GND (black). The coin slot's COIN wire goes to a Y connection onto pins 4 (DTR) and 6 (DSR) of a USB-to-RS232 adapter's DB9 plug, and its SET pin (the upper, positive one) goes to pin 7 (RTS). COUNTER is not needed. The coin slot's switches are set to NO and SLOW. The adapter's USB end plugs into the PC.</desc>
-        <defs>
-          <style>
-            .t { font-family: Inter, "Segoe UI", sans-serif; fill: #17142e; }
-            .h { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; fill: #17142e; }
-            .m { font-family: Consolas, ui-monospace, monospace; }
-            .mut { fill: #5f5a80; }
-          </style>
-        </defs>
-        <rect width="1200" height="1100" fill="#ffffff"/>
-        <!-- the PC power supply and a spare Molex plug on one of its leads -->
-        <rect x="40" y="41" width="253" height="29" fill="#ffffff" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t" x="49" y="64" font-size="15" font-weight="700">Power supply (inside the PC)</text>
-        <image href="assets/wiring-psu.jpg" x="40" y="82" width="240" height="172.5" preserveAspectRatio="xMidYMid meet"><title>The PC's ATX power supply with its leads and Molex plugs</title></image>
-        <circle cx="93" cy="240" r="27" fill="none" stroke="#e0262b" stroke-width="2.5"/>
-        <path d="M120 240 L300 236" fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M120 240 L300 236" fill="none" stroke="#9a9aa3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
-        <rect x="300" y="109" width="245" height="29" fill="#ffffff" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t" x="309" y="132" font-size="15" font-weight="700">Use a spare Molex connector</text>
-        <image href="assets/wiring-molex.jpg" x="300" y="150" width="200" height="154" preserveAspectRatio="xMidYMid meet"><title>A Molex plug: yellow, black, black and red wires</title></image>
-        <text class="t" x="404" y="322" font-size="11.5" font-weight="800" text-anchor="end" style="fill:#8a6200">12V (yellow)</text>
-        <text class="t" x="452" y="322" font-size="11.5" font-weight="800" text-anchor="start" style="fill:#1b1b1f">GND (black)</text>
-        <!-- the coin slot -->
-        <rect x="905" y="55" width="178" height="29" fill="#ffffff" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t" x="914" y="78" font-size="15" font-weight="700">Universal coin slot</text>
-        <image href="assets/wiring-coin-slot.jpg" x="740" y="96" width="440" height="440" preserveAspectRatio="xMidYMid meet"><title>A universal multi-coin acceptor</title></image>
-        <!-- the USB-to-RS232 adapter: a close-up of its DB9 plug, and the whole cable -->
-        <rect x="160" y="573" width="312" height="29" fill="#ffffff" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t" x="169" y="596" font-size="15" font-weight="700">USB-to-RS232 adapter · its DB9 plug</text>
-        <image href="assets/wiring-db9-plug.jpg" x="40" y="604" width="480" height="320" preserveAspectRatio="xMidYMid meet"><title>Close-up of the adapter's male DB9 plug and its nine pins</title></image>
-        <image href="assets/wiring-usb-rs232.jpg" x="560" y="700" width="200" height="200" preserveAspectRatio="xMidYMid meet"><title>A USB-to-RS232 adapter cable</title></image>
-        <circle cx="707" cy="855" r="17" fill="none" stroke="#17142e" stroke-width="2"/>
-        <path d="M690 852 L522 800" fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M690 852 L522 800" fill="none" stroke="#9a9aa3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
-        <text class="t" x="560" y="920" font-size="12.5" font-weight="600" text-anchor="start" style="fill:#17142e">Plug its USB end into</text>
-        <text class="t" x="560" y="936" font-size="12.5" font-weight="600" text-anchor="start" style="fill:#17142e">any USB port on the PC</text>
-        <!-- the wires -->
-        <path d="M421.0 284.1 V200 H806" fill="none" stroke="#ffffff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M421.0 284.1 V200 H806" fill="none" stroke="#e0262b" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M442.3 281.2 V228 H806" fill="none" stroke="#ffffff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M442.3 281.2 V228 H806" fill="none" stroke="#1b1b1f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M806 352 H140 V880 H322 V771.2" fill="none" stroke="#ffffff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M806 352 H140 V880 H322 V771.2" fill="none" stroke="#9b3fd1" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M204 880 V754" fill="none" stroke="#ffffff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M204 880 V754" fill="none" stroke="#9b3fd1" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M806 386 H640 V640 H271.2 V748" fill="none" stroke="#ffffff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M806 386 H640 V640 H271.2 V748" fill="none" stroke="#c2185b" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M720 262 H806" fill="none" stroke="#ffffff" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M720 262 H806" fill="none" stroke="#9a9aa3" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
-        <path d="M760 294 H806" fill="none" stroke="#ffffff" stroke-width="4.8" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M760 294 H806" fill="none" stroke="#f0a400" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M760 322 H806" fill="none" stroke="#ffffff" stroke-width="4.8" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M760 322 H806" fill="none" stroke="#f0a400" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-        <circle cx="806" cy="200" r="4.5" fill="#e0262b" stroke="#ffffff" stroke-width="1.5"/>
-        <circle cx="806" cy="228" r="4.5" fill="#1b1b1f" stroke="#ffffff" stroke-width="1.5"/>
-        <circle cx="806" cy="352" r="4.5" fill="#9b3fd1" stroke="#ffffff" stroke-width="1.5"/>
-        <circle cx="806" cy="262" r="4.5" fill="#9a9aa3" stroke="#ffffff" stroke-width="1.5"/>
-        <circle cx="806" cy="386" r="4.5" fill="#c2185b" stroke="#ffffff" stroke-width="1.5"/>
-        <circle cx="806" cy="294" r="3.5" fill="#f0a400"/>
-        <circle cx="806" cy="322" r="3.5" fill="#f0a400"/>
-        <circle cx="204" cy="880" r="6" fill="#9b3fd1" stroke="#ffffff" stroke-width="1.5"/>
-        <text class="t" x="700" y="193" font-size="13" font-weight="700" text-anchor="start" style="fill:#e0262b">DC12V</text>
-        <text class="t" x="700" y="221" font-size="13" font-weight="700" text-anchor="start" style="fill:#1b1b1f">GND</text>
-        <text class="t" x="700" y="345" font-size="13" font-weight="700" text-anchor="start" style="fill:#9b3fd1">COIN</text>
-        <text class="t" x="712" y="266" font-size="11" font-weight="700" text-anchor="end" style="fill:#9a9aa3">NOT NEEDED</text>
-        <text class="t" x="752" y="298" font-size="12" font-weight="800" text-anchor="end" style="fill:#1b1b1f">SET TO: NO</text>
-        <text class="t" x="752" y="326" font-size="12" font-weight="800" text-anchor="end" style="fill:#1b1b1f">SET TO: SLOW</text>
-        <text class="t" x="798" y="379" font-size="12.5" font-weight="700" text-anchor="end" style="fill:#c2185b">SET · use the upper pin (+)</text>
-        <text class="t" x="212" y="868" font-size="13" font-weight="700" text-anchor="start" style="fill:#9b3fd1">Y connect</text>
-        <circle cx="204" cy="754" r="11" fill="none" stroke="#ffffff" stroke-width="5"/>
-        <circle cx="204" cy="754" r="11" fill="none" stroke="#9b3fd1" stroke-width="3"/>
-        <circle cx="322" cy="771.2" r="11" fill="none" stroke="#ffffff" stroke-width="5"/>
-        <circle cx="322" cy="771.2" r="11" fill="none" stroke="#9b3fd1" stroke-width="3"/>
-        <circle cx="271.2" cy="748" r="11" fill="none" stroke="#ffffff" stroke-width="5"/>
-        <circle cx="271.2" cy="748" r="11" fill="none" stroke="#c2185b" stroke-width="3"/>
-        <text class="t" x="170" y="780" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f;paint-order:stroke;stroke:#17142e;stroke-width:3px">DTR · 4</text>
-        <text class="t" x="352" y="777.2" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f;paint-order:stroke;stroke:#17142e;stroke-width:3px">DSR · 6</text>
-        <text class="t" x="275.2" y="728" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f;paint-order:stroke;stroke:#17142e;stroke-width:3px">RTS · 7</text>
-        <circle cx="580" cy="214" r="13" fill="#17142e"/>
-        <text class="t" x="580" y="219" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">1</text>
-        <circle cx="110" cy="560" r="13" fill="#17142e"/>
-        <text class="t" x="110" y="565" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">2</text>
-        <circle cx="640" cy="520" r="13" fill="#17142e"/>
-        <text class="t" x="640" y="525" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">3</text>
-        <circle cx="645" cy="308" r="13" fill="#17142e"/>
-        <text class="t" x="645" y="313" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">4</text>
-        <circle cx="570" cy="690" r="13" fill="#17142e"/>
-        <text class="t" x="570" y="695" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">5</text>
-        <!-- pin diagram: the DB9 plug face and the motherboard COM/JCOM header -->
-        <rect x="790" y="584" width="390" height="316" fill="#ffffff" stroke="#17142e" stroke-width="2"/>
-        <text class="t" x="985" y="616" font-size="16" font-weight="700" text-anchor="middle" style="fill:#17142e">PIN DIAGRAM (either of the two)</text>
-        <text class="t" x="890" y="646" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#17142e">DB9 plug / RS-232</text>
-        <text class="t" x="1085" y="646" font-size="13.5" font-weight="700" text-anchor="middle" style="fill:#17142e">COM / JCOM header</text>
-        <path d="M828 666 H952 Q962 666 960 676 L946 744 Q944 752 936 752 H844 Q836 752 834 744 L820 676 Q818 666 828 666 Z" fill="#f4f4f6" stroke="#17142e" stroke-width="2"/>
-        <circle cx="842" cy="688" r="5" fill="#ffffff" stroke="#17142e" stroke-width="2"/>
-        <text class="t m" x="842" y="692" font-size="10" font-weight="800" text-anchor="middle" style="fill:#17142e"></text>
-        <circle cx="866" cy="688" r="5" fill="#ffffff" stroke="#17142e" stroke-width="2"/>
-        <text class="t m" x="866" y="692" font-size="10" font-weight="800" text-anchor="middle" style="fill:#17142e"></text>
-        <circle cx="890" cy="688" r="5" fill="#ffffff" stroke="#17142e" stroke-width="2"/>
-        <text class="t m" x="890" y="692" font-size="10" font-weight="800" text-anchor="middle" style="fill:#17142e"></text>
-        <circle cx="914" cy="688" r="8" fill="#9b3fd1" stroke="#9b3fd1" stroke-width="2"/>
-        <text class="t m" x="914" y="692" font-size="10" font-weight="800" text-anchor="middle" style="fill:#ffffff">4</text>
-        <circle cx="938" cy="688" r="5" fill="#ffffff" stroke="#17142e" stroke-width="2"/>
-        <text class="t m" x="938" y="692" font-size="10" font-weight="800" text-anchor="middle" style="fill:#17142e"></text>
-        <circle cx="854" cy="724" r="8" fill="#9b3fd1" stroke="#9b3fd1" stroke-width="2"/>
-        <text class="t m" x="854" y="728" font-size="10" font-weight="800" text-anchor="middle" style="fill:#ffffff">6</text>
-        <circle cx="878" cy="724" r="8" fill="#c2185b" stroke="#c2185b" stroke-width="2"/>
-        <text class="t m" x="878" y="728" font-size="10" font-weight="800" text-anchor="middle" style="fill:#ffffff">7</text>
-        <circle cx="902" cy="724" r="5" fill="#ffffff" stroke="#17142e" stroke-width="2"/>
-        <text class="t m" x="902" y="728" font-size="10" font-weight="800" text-anchor="middle" style="fill:#17142e"></text>
-        <circle cx="926" cy="724" r="5" fill="#ffffff" stroke="#17142e" stroke-width="2"/>
-        <text class="t m" x="926" y="728" font-size="10" font-weight="800" text-anchor="middle" style="fill:#17142e"></text>
-        <text class="t" x="842" y="676" font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#5f5a80">1</text>
-        <text class="t" x="866" y="676" font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#5f5a80">2</text>
-        <text class="t" x="890" y="676" font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#5f5a80">3</text>
-        <text class="t" x="914" y="675" font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#5f5a80">4</text>
-        <text class="t" x="938" y="676" font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#5f5a80">5</text>
-        <text class="t" x="854" y="746" font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#5f5a80">6</text>
-        <text class="t" x="878" y="746" font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#5f5a80">7</text>
-        <text class="t" x="902" y="746" font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#5f5a80">8</text>
-        <text class="t" x="926" y="746" font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#5f5a80">9</text>
-        <text class="t" x="890" y="790" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#9b3fd1">4 DTR · 6 DSR  → COIN</text>
-        <text class="t" x="890" y="808" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#c2185b">7 RTS  → SET</text>
-        <text class="t" x="890" y="832" font-size="11.5" font-weight="500" text-anchor="middle" style="fill:#17142e">pins facing you,</text>
-        <text class="t" x="890" y="847" font-size="11.5" font-weight="500" text-anchor="middle" style="fill:#17142e">wide side up</text>
-        <rect x="1001" y="679" width="22" height="22" rx="4" fill="#f4f4f6" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t m" x="1012" y="694" font-size="11" font-weight="800" text-anchor="middle" style="fill:#17142e">2</text>
-        <text class="t" x="1012" y="673" font-size="10" font-weight="500" text-anchor="middle" style="fill:#5f5a80">RXD</text>
-        <rect x="1035" y="679" width="22" height="22" rx="4" fill="#9b3fd1" stroke="#9b3fd1" stroke-width="1.6"/>
-        <text class="t m" x="1046" y="694" font-size="11" font-weight="800" text-anchor="middle" style="fill:#ffffff">4</text>
-        <text class="t" x="1046" y="673" font-size="10" font-weight="700" text-anchor="middle" style="fill:#9b3fd1">DTR</text>
-        <rect x="1069" y="679" width="22" height="22" rx="4" fill="#9b3fd1" stroke="#9b3fd1" stroke-width="1.6"/>
-        <text class="t m" x="1080" y="694" font-size="11" font-weight="800" text-anchor="middle" style="fill:#ffffff">6</text>
-        <text class="t" x="1080" y="673" font-size="10" font-weight="700" text-anchor="middle" style="fill:#9b3fd1">DSR</text>
-        <rect x="1103" y="679" width="22" height="22" rx="4" fill="#f4f4f6" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t m" x="1114" y="694" font-size="11" font-weight="800" text-anchor="middle" style="fill:#17142e">8</text>
-        <text class="t" x="1114" y="673" font-size="10" font-weight="500" text-anchor="middle" style="fill:#5f5a80">CTS</text>
-        <rect x="1137" y="679" width="22" height="22" rx="4" fill="none" stroke="#9a9aa3" stroke-dasharray="3 3"/>
-        <rect x="1001" y="719" width="22" height="22" rx="4" fill="#f4f4f6" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t m" x="1012" y="734" font-size="11" font-weight="800" text-anchor="middle" style="fill:#17142e">1</text>
-        <text class="t" x="1012" y="758" font-size="10" font-weight="500" text-anchor="middle" style="fill:#5f5a80">DCD</text>
-        <rect x="1035" y="719" width="22" height="22" rx="4" fill="#f4f4f6" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t m" x="1046" y="734" font-size="11" font-weight="800" text-anchor="middle" style="fill:#17142e">3</text>
-        <text class="t" x="1046" y="758" font-size="10" font-weight="500" text-anchor="middle" style="fill:#5f5a80">TXD</text>
-        <rect x="1069" y="719" width="22" height="22" rx="4" fill="#f4f4f6" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t m" x="1080" y="734" font-size="11" font-weight="800" text-anchor="middle" style="fill:#17142e">5</text>
-        <text class="t" x="1080" y="758" font-size="10" font-weight="500" text-anchor="middle" style="fill:#5f5a80">GND</text>
-        <rect x="1103" y="719" width="22" height="22" rx="4" fill="#c2185b" stroke="#c2185b" stroke-width="1.6"/>
-        <text class="t m" x="1114" y="734" font-size="11" font-weight="800" text-anchor="middle" style="fill:#ffffff">7</text>
-        <text class="t" x="1114" y="758" font-size="10" font-weight="700" text-anchor="middle" style="fill:#c2185b">RTS</text>
-        <rect x="1137" y="719" width="22" height="22" rx="4" fill="#f4f4f6" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t m" x="1148" y="734" font-size="11" font-weight="800" text-anchor="middle" style="fill:#17142e">9</text>
-        <text class="t" x="1148" y="758" font-size="10" font-weight="500" text-anchor="middle" style="fill:#5f5a80">RI</text>
-        <text class="t" x="1080" y="790" font-size="12.5" font-weight="600" text-anchor="middle" style="fill:#17142e">same three:</text>
-        <text class="t" x="1080" y="808" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#17142e">4 DTR · 6 DSR · 7 RTS</text>
-        <text class="t" x="1080" y="832" font-size="11.5" font-weight="500" text-anchor="middle" style="fill:#17142e">find pin 1 (square pad)</text>
-        <text class="t" x="1080" y="847" font-size="11.5" font-weight="500" text-anchor="middle" style="fill:#17142e">in the board's manual</text>
-        <text class="t" x="985" y="880" font-size="11.5" font-weight="500" text-anchor="middle" style="fill:#17142e">Built-in port or header instead of the adapter: same pins.</text>
-        <!-- the steps, numbered as on the drawing -->
-        <rect x="40" y="952" width="1140" height="138" fill="#ffffff" stroke="#17142e" stroke-width="2"/>
-        <text class="t" x="56" y="976" font-size="13" font-weight="800" text-anchor="start" style="fill:#17142e">INSTRUCTIONS</text>
-        <circle cx="67" cy="999" r="13" fill="#17142e"/>
-        <text class="t" x="67" y="1004" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">1</text>
-        <text class="t" x="88" y="1004" font-size="12.5" font-weight="800" text-anchor="start" style="fill:#17142e">POWER</text>
-        <text class="t" x="168" y="1004" font-size="12.5" font-weight="500" text-anchor="start" style="fill:#17142e">Molex yellow (12 V) → coin slot DC12V. Molex black → GND.</text>
-        <circle cx="67" cy="1027" r="13" fill="#17142e"/>
-        <text class="t" x="67" y="1032" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">2</text>
-        <text class="t" x="88" y="1032" font-size="12.5" font-weight="800" text-anchor="start" style="fill:#17142e">COIN</text>
-        <text class="t" x="168" y="1032" font-size="12.5" font-weight="500" text-anchor="start" style="fill:#17142e">Split the COIN wire in a Y → pin 4 (DTR) and pin 6 (DSR).</text>
-        <circle cx="67" cy="1055" r="13" fill="#17142e"/>
-        <text class="t" x="67" y="1060" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">3</text>
-        <text class="t" x="88" y="1060" font-size="12.5" font-weight="800" text-anchor="start" style="fill:#17142e">SET</text>
-        <text class="t" x="168" y="1060" font-size="12.5" font-weight="500" text-anchor="start" style="fill:#17142e">Coin slot SET, upper (+) pin → pin 7 (RTS). Leave COUNTER empty.</text>
-        <circle cx="633" cy="999" r="13" fill="#17142e"/>
-        <text class="t" x="633" y="1004" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">4</text>
-        <text class="t" x="654" y="1004" font-size="12.5" font-weight="800" text-anchor="start" style="fill:#17142e">SWITCHES</text>
-        <text class="t" x="734" y="1004" font-size="12.5" font-weight="500" text-anchor="start" style="fill:#17142e">Coin slot on NO and SLOW. Teach each coin 1 pulse per peso.</text>
-        <circle cx="633" cy="1027" r="13" fill="#17142e"/>
-        <text class="t" x="633" y="1032" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">5</text>
-        <text class="t" x="654" y="1032" font-size="12.5" font-weight="800" text-anchor="start" style="fill:#17142e">USB</text>
-        <text class="t" x="734" y="1032" font-size="12.5" font-weight="500" text-anchor="start" style="fill:#17142e">Plug the adapter into the PC. Note its COM number in Device Manager.</text>
-        <circle cx="633" cy="1055" r="13" fill="#17142e"/>
-        <text class="t" x="633" y="1060" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">6</text>
-        <text class="t" x="654" y="1060" font-size="12.5" font-weight="800" text-anchor="start" style="fill:#17142e">RAPTECH</text>
-        <text class="t" x="734" y="1060" font-size="12.5" font-weight="500" text-anchor="start" style="fill:#17142e">Staff panel → Coin slot → pick that COM → Connect → drop a coin.</text>
-        <text class="t" x="1164" y="976" font-size="11.5" font-weight="600" text-anchor="end" style="fill:#17142e">Why 3 pins: DTR + DSR read the pulses · RTS lets the slot take coins or stops it</text>
-        </svg>
+      <img src="assets/wiring-coin-slot-diagram.jpg" alt="RapTech Coin Slot to PC Wiring Diagram: spare Molex 12V and GND to universal coin slot, COIN split in a Y to DB9 pins 4 (DTR) and 6 (DSR), SET upper (+) pin to pin 7 (RTS)" />
     </div>
     <p class="small credit">Photos, cropped, resized and cut out from their backgrounds (edited copies shared under the same licence): <a href="https://commons.wikimedia.org/wiki/File:Power_Supply_ATX-450PNF.jpg">power supply</a> by Victor Korniyenko, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Molex_female_connector.jpg">Molex plug</a> by Barcex, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>; <a href="https://www.flickr.com/photos/41898857@N04/8467754927">coin acceptor</a>, <a href="https://commons.wikimedia.org/wiki/File:USB_to_RS232_Converter_-_6ft_11304-01a.jpg">USB-to-RS232 adapter</a> and <a href="https://commons.wikimedia.org/wiki/File:USB_to_RS232_Converter_-_6ft_11304-02a.jpg">its DB9 plug</a> by SparkFun Electronics, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
 
@@ -767,202 +595,65 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="section-head">
       <span class="eyebrow">Installer's guide · Orange Pi / Raspberry Pi</span>
       <h2>Wiring the pay station</h2>
-      <p class="lead">One box at the counter with a coin slot and a bill acceptor. Pulses pass through an optocoupler board so 12 V never touches the 3.3 V pins, and a two-channel relay switches each acceptor on only while a turn is open. <b>The touch screen is optional</b> — leave it off for a low-cost headless box driven from each PC's <b>Insert Coin</b> button.</p>
+      <p class="lead">One box at the counter with a coin slot and a bill acceptor, with a two-channel relay switching each acceptor on only while a turn is open. Choose <b>with an optocoupler</b> (recommended for full 12 V protection) or <b>without an optocoupler</b> (simpler direct open-collector wiring). <b>The touch screen is optional</b> — leave it off for a low-cost headless box driven from each PC's <b>Insert Coin</b> button.</p>
     </div>
-    <div class="paper">
-      <svg viewBox="0 0 1200 1060" role="img" aria-labelledby="ps-t ps-d">
-        <title id="ps-t">Pay station wiring diagram</title>
-        <desc id="ps-d">Wiring for the counter pay station. A 12 V supply powers a coin slot, a bill acceptor and the input side of an optocoupler board. The coin slot's COIN line goes to the optocoupler's IN1 and the bill acceptor's PULSE line to IN2; the optocoupler's VCC, GND, OUT1 and OUT2 go to the board's 40-pin header. A two-channel relay module switches the coin slot's 12 V and drives the bill acceptor's INHIBIT line. An optional touch screen connects by HDMI and USB (omit for headless mode), and a network cable goes to the counter PC.</desc>
-        <defs>
-          <style>
-            .t { font-family: Inter, "Segoe UI", sans-serif; fill: #17142e; }
-            .m { font-family: Consolas, ui-monospace, monospace; }
-          </style>
-        </defs>
-        <rect width="1200" height="1060" fill="#ffffff"/>
-        <rect x="880" y="16" width="300" height="30" rx="15" fill="#d8fff0" stroke="#0a8f7a" stroke-width="2"/>
-        <text class="t" x="1030" y="36" font-size="13" font-weight="800" text-anchor="middle" style="fill:#044f42">AVAILABLE NOW · SCREEN OPTIONAL</text>
-        <!-- the parts -->
-        <rect x="30" y="28" width="104" height="28" fill="#ffffff" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t" x="39" y="50" font-size="14" font-weight="700" text-anchor="start" style="fill:#17142e">12 V supply</text>
-        <image href="assets/wiring-ps-12v.jpg" x="45" y="64" width="96" height="207" preserveAspectRatio="xMidYMid meet"><title>A 12 V power supply with its leads</title></image>
-        <rect x="200" y="28" width="89" height="28" fill="#ffffff" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t" x="209" y="50" font-size="14" font-weight="700" text-anchor="start" style="fill:#17142e">Coin slot</text>
-        <image href="assets/wiring-coin-slot.jpg" x="190" y="60" width="210" height="210" preserveAspectRatio="xMidYMid meet"><title>A universal multi-coin acceptor</title></image>
-        <rect x="500" y="28" width="120" height="28" fill="#ffffff" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t" x="509" y="50" font-size="14" font-weight="700" text-anchor="start" style="fill:#17142e">Bill acceptor</text>
-        <image href="assets/wiring-ps-bill-acceptor.jpg" x="520" y="62" width="160" height="208" preserveAspectRatio="xMidYMid meet"><title>A bill acceptor (bill validator) in its housing</title></image>
-        <rect x="880" y="62" width="182" height="28" fill="#ffffff" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t" x="889" y="84" font-size="14" font-weight="700" text-anchor="start" style="fill:#17142e">Touch screen (optional)</text>
-        <image href="assets/wiring-ps-touch.jpg" x="890" y="96" width="240" height="181" preserveAspectRatio="xMidYMid meet"><title>An optional touch screen display</title></image>
-        <text class="t" x="1010" y="300" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:#17142e">HDMI + USB · omit for headless mode</text>
-        <rect x="30" y="292" width="130" height="80" rx="9" fill="#1f2026" stroke="#0b0c0e" stroke-width="2"/>
-        <text class="t" x="95" y="310" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#a2a5ad">12 V SUPPLY</text>
-        <text class="t" x="42" y="334.5" font-size="13" font-weight="700" text-anchor="start" style="fill:#ffffff">V+</text>
-        <rect x="69.6" y="321" width="82" height="18" rx="9" fill="#e0262b"/>
-        <text class="t" x="110.8" y="334" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#ffffff">every 12V +</text>
-        <text class="t" x="42" y="359.5" font-size="13" font-weight="700" text-anchor="start" style="fill:#ffffff">V−</text>
-        <rect x="69.6" y="346" width="82" height="18" rx="9" fill="#1b1b1f"/>
-        <text class="t" x="110.8" y="359" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#ffffff">every 12V −</text>
-        <rect x="190" y="292" width="170" height="105" rx="9" fill="#1f2026" stroke="#0b0c0e" stroke-width="2"/>
-        <text class="t" x="275" y="310" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#a2a5ad">COIN SLOT</text>
-        <text class="t" x="202" y="334.5" font-size="13" font-weight="700" text-anchor="start" style="fill:#ffffff">DC12V</text>
-        <rect x="263.2" y="321" width="89" height="18" rx="9" fill="#f0a400"/>
-        <text class="t" x="307.6" y="334" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#17142e">relay CH1 NO</text>
-        <text class="t" x="202" y="359.5" font-size="13" font-weight="700" text-anchor="start" style="fill:#ffffff">GND</text>
-        <rect x="308" y="346" width="44" height="18" rx="9" fill="#1b1b1f"/>
-        <text class="t" x="330" y="359" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#ffffff">12V −</text>
-        <text class="t" x="202" y="384.5" font-size="13" font-weight="700" text-anchor="start" style="fill:#ffffff">COIN</text>
-        <rect x="500" y="292" width="190" height="130" rx="9" fill="#1f2026" stroke="#0b0c0e" stroke-width="2"/>
-        <text class="t" x="595" y="310" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#a2a5ad">BILL ACCEPTOR</text>
-        <text class="t" x="512" y="334.5" font-size="13" font-weight="700" text-anchor="start" style="fill:#ffffff">12V</text>
-        <rect x="638" y="321" width="44" height="18" rx="9" fill="#e0262b"/>
-        <text class="t" x="660" y="334" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#ffffff">12V +</text>
-        <text class="t" x="512" y="359.5" font-size="13" font-weight="700" text-anchor="start" style="fill:#ffffff">GND</text>
-        <rect x="638" y="346" width="44" height="18" rx="9" fill="#1b1b1f"/>
-        <text class="t" x="660" y="359" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#ffffff">12V −</text>
-        <text class="t" x="512" y="384.5" font-size="13" font-weight="700" text-anchor="start" style="fill:#ffffff">PULSE</text>
-        <text class="t" x="512" y="409.5" font-size="13" font-weight="700" text-anchor="start" style="fill:#ffffff">INHIBIT</text>
-        <rect x="586.8" y="396" width="95" height="18" rx="9" fill="#f0a400"/>
-        <text class="t" x="634.4" y="409" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#17142e">relay CH2 COM</text>
-        <text class="t" x="275" y="410" font-size="11.5" font-weight="600" text-anchor="middle" style="fill:#17142e">switch NO · pulses per coin</text>
-        <!-- optocoupler board -->
-        <rect x="370" y="480" width="270" height="120" rx="10" fill="#1b4fa0" stroke="#0e2f63" stroke-width="2"/>
-        <text class="t" x="505" y="530" font-size="12.5" font-weight="800" text-anchor="middle" style="fill:#ffffff">OPTOCOUPLER BOARD</text>
-        <text class="t" x="505" y="548" font-size="11.5" font-weight="600" text-anchor="middle" style="fill:#d6e4ff">12 V side ⟶ 3.3 V side</text>
-        <text class="t" x="420" y="500" font-size="11" font-weight="800" text-anchor="middle" style="fill:#ffffff">IN1</text>
-        <circle cx="420" cy="480" r="4.5" fill="#ffd23f" stroke="#ffffff" stroke-width="1.5"/>
-        <text class="t" x="470" y="500" font-size="11" font-weight="800" text-anchor="middle" style="fill:#ffffff">IN2</text>
-        <circle cx="470" cy="480" r="4.5" fill="#ffd23f" stroke="#ffffff" stroke-width="1.5"/>
-        <text class="t" x="610" y="500" font-size="11" font-weight="800" text-anchor="middle" style="fill:#ffffff">+12V</text>
-        <circle cx="610" cy="480" r="4.5" fill="#e0262b" stroke="#ffffff" stroke-width="1.5"/>
-        <rect x="622" y="457" width="44" height="18" rx="9" fill="#e0262b"/>
-        <text class="t" x="644" y="470" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#ffffff">12V +</text>
-        <text class="t" x="421.5" y="592" font-size="9.5" font-weight="800" transform="rotate(-90 421.5 592)" style="fill:#ffffff">VCC</text>
-        <circle cx="418" cy="600" r="4.5" fill="#ffd23f" stroke="#ffffff" stroke-width="1.5"/>
-        <text class="t" x="493.5" y="592" font-size="9.5" font-weight="800" transform="rotate(-90 493.5 592)" style="fill:#ffffff">GND</text>
-        <circle cx="490" cy="600" r="4.5" fill="#ffd23f" stroke="#ffffff" stroke-width="1.5"/>
-        <text class="t" x="565.5" y="592" font-size="9.5" font-weight="800" transform="rotate(-90 565.5 592)" style="fill:#ffffff">OUT1</text>
-        <circle cx="562" cy="600" r="4.5" fill="#ffd23f" stroke="#ffffff" stroke-width="1.5"/>
-        <text class="t" x="637.5" y="592" font-size="9.5" font-weight="800" transform="rotate(-90 637.5 592)" style="fill:#ffffff">OUT2</text>
-        <circle cx="634" cy="600" r="4.5" fill="#ffd23f" stroke="#ffffff" stroke-width="1.5"/>
-        <!-- the two-channel relay -->
-        <rect x="40" y="446" width="214" height="28" fill="#ffffff" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t" x="49" y="468" font-size="14" font-weight="700" text-anchor="start" style="fill:#17142e">Relay module · 2 channels</text>
-        <image href="assets/wiring-ps-relay.jpg" x="60" y="476" width="110" height="79" preserveAspectRatio="xMidYMid meet"><title>A relay module</title></image>
-        <rect x="60" y="560" width="270" height="70" rx="9" fill="#1f2026" stroke="#0b0c0e" stroke-width="2"/>
-        <text class="t" x="72" y="580" font-size="12" font-weight="800" text-anchor="start" style="fill:#ffffff">CH1</text>
-        <rect x="108" y="567" width="70" height="18" rx="9" fill="#e0262b"/>
-        <text class="t" x="142.8" y="580" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#ffffff">COM 12V +</text>
-        <rect x="200" y="567" width="108" height="18" rx="9" fill="#f0a400"/>
-        <text class="t" x="254" y="580" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#17142e">NO → coin DC12V</text>
-        <text class="t" x="72" y="604" font-size="12" font-weight="800" text-anchor="start" style="fill:#ffffff">CH2</text>
-        <rect x="108" y="591" width="95" height="18" rx="9" fill="#f0a400"/>
-        <text class="t" x="155.6" y="604" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#17142e">COM → INHIBIT</text>
-        <rect x="212" y="591" width="63" height="18" rx="9" fill="#1b1b1f"/>
-        <text class="t" x="243.6" y="604" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:#ffffff">NO 12V −</text>
-        <text class="t" x="100" y="624" font-size="9" font-weight="800" text-anchor="middle" style="fill:#ffffff">VCC</text>
-        <circle cx="100" cy="630" r="4.5" fill="#ffd23f" stroke="#ffffff" stroke-width="1.5"/>
-        <text class="t" x="172" y="624" font-size="9" font-weight="800" text-anchor="middle" style="fill:#ffffff">GND</text>
-        <circle cx="172" cy="630" r="4.5" fill="#ffd23f" stroke="#ffffff" stroke-width="1.5"/>
-        <text class="t" x="244" y="624" font-size="9" font-weight="800" text-anchor="middle" style="fill:#ffffff">IN1</text>
-        <circle cx="244" cy="630" r="4.5" fill="#ffd23f" stroke="#ffffff" stroke-width="1.5"/>
-        <text class="t" x="316" y="624" font-size="9" font-weight="800" text-anchor="middle" style="fill:#ffffff">IN2</text>
-        <circle cx="316" cy="630" r="4.5" fill="#ffd23f" stroke="#ffffff" stroke-width="1.5"/>
-        <!-- the pins used on the board -->
-        <text class="t" x="68" y="790" font-size="12.5" font-weight="700" text-anchor="start" style="fill:#17142e">Board pins used (40-pin header) · wire each one straight down into its pin</text>
-        <rect x="68" y="712" width="64" height="54" rx="8" fill="#2f6fd6"/>
-        <text class="t m" x="100" y="736" font-size="15" font-weight="800" text-anchor="middle" style="fill:#ffffff">pin 2</text>
-        <text class="t" x="100" y="756" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">5V</text>
-        <rect x="140" y="712" width="64" height="54" rx="8" fill="#2f6fd6"/>
-        <text class="t m" x="172" y="736" font-size="15" font-weight="800" text-anchor="middle" style="fill:#ffffff">pin 6</text>
-        <text class="t" x="172" y="756" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">GND</text>
-        <rect x="212" y="712" width="64" height="54" rx="8" fill="#0a8f7a"/>
-        <text class="t m" x="244" y="736" font-size="15" font-weight="800" text-anchor="middle" style="fill:#ffffff">pin 16</text>
-        <text class="t" x="244" y="756" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">relay 1</text>
-        <rect x="284" y="712" width="64" height="54" rx="8" fill="#0a8f7a"/>
-        <text class="t m" x="316" y="736" font-size="15" font-weight="800" text-anchor="middle" style="fill:#ffffff">pin 18</text>
-        <text class="t" x="316" y="756" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">relay 2</text>
-        <rect x="386" y="712" width="64" height="54" rx="8" fill="#2f6fd6"/>
-        <text class="t m" x="418" y="736" font-size="15" font-weight="800" text-anchor="middle" style="fill:#ffffff">pin 1</text>
-        <text class="t" x="418" y="756" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">3.3V</text>
-        <rect x="458" y="712" width="64" height="54" rx="8" fill="#2f6fd6"/>
-        <text class="t m" x="490" y="736" font-size="15" font-weight="800" text-anchor="middle" style="fill:#ffffff">pin 9</text>
-        <text class="t" x="490" y="756" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">GND</text>
-        <rect x="530" y="712" width="64" height="54" rx="8" fill="#9b3fd1"/>
-        <text class="t m" x="562" y="736" font-size="15" font-weight="800" text-anchor="middle" style="fill:#ffffff">pin 11</text>
-        <text class="t" x="562" y="756" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">coins</text>
-        <rect x="602" y="712" width="64" height="54" rx="8" fill="#9b3fd1"/>
-        <text class="t m" x="634" y="736" font-size="15" font-weight="800" text-anchor="middle" style="fill:#ffffff">pin 13</text>
-        <text class="t" x="634" y="756" font-size="11.5" font-weight="700" text-anchor="middle" style="fill:#ffffff">bills</text>
-        <rect x="800" y="680" width="230" height="28" fill="#ffffff" stroke="#17142e" stroke-width="1.6"/>
-        <text class="t" x="809" y="702" font-size="14" font-weight="700" text-anchor="start" style="fill:#17142e">Orange Pi (or Raspberry Pi)</text>
-        <image href="assets/wiring-ps-board.jpg" x="800" y="716" width="240" height="132" preserveAspectRatio="xMidYMid meet"><title>An Orange Pi single-board computer in a clear case</title></image>
-        <path d="M796 740 L676 740" fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M796 740 L676 740" fill="none" stroke="#9a9aa3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
-        <text class="t" x="800" y="872" font-size="12" font-weight="600" text-anchor="start" style="fill:#17142e">5 V adapter → the board · network cable → counter PC</text>
-        <!-- the wires -->
-        <path d="M360 380 H420 V480" fill="none" stroke="#ffffff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M360 380 H420 V480" fill="none" stroke="#9b3fd1" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M500 380 H470 V480" fill="none" stroke="#ffffff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M500 380 H470 V480" fill="none" stroke="#9b3fd1" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M418 600 V712" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M418 600 V712" fill="none" stroke="#2f6fd6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M490 600 V712" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M490 600 V712" fill="none" stroke="#2f6fd6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M562 600 V712" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M562 600 V712" fill="none" stroke="#9b3fd1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M634 600 V712" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M634 600 V712" fill="none" stroke="#9b3fd1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M100 630 V712" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M100 630 V712" fill="none" stroke="#2f6fd6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M172 630 V712" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M172 630 V712" fill="none" stroke="#2f6fd6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M244 630 V712" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M244 630 V712" fill="none" stroke="#0a8f7a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M316 630 V712" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M316 630 V712" fill="none" stroke="#0a8f7a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <circle cx="360" cy="380" r="4.5" fill="#9b3fd1" stroke="#ffffff" stroke-width="1.5"/>
-        <circle cx="500" cy="380" r="4.5" fill="#9b3fd1" stroke="#ffffff" stroke-width="1.5"/>
-        <text class="t" x="392" y="373" font-size="12" font-weight="700" text-anchor="start" style="fill:#9b3fd1">COIN</text>
-        <text class="t" x="492" y="373" font-size="12" font-weight="700" text-anchor="end" style="fill:#9b3fd1">PULSE</text>
-        <circle cx="172" cy="330" r="13" fill="#17142e"/>
-        <text class="t" x="172" y="335" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">1</text>
-        <circle cx="445" cy="440" r="13" fill="#17142e"/>
-        <text class="t" x="445" y="445" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">2</text>
-        <circle cx="700" cy="660" r="13" fill="#17142e"/>
-        <text class="t" x="700" y="665" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">3</text>
-        <circle cx="345" cy="520" r="13" fill="#17142e"/>
-        <text class="t" x="345" y="525" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">4</text>
-        <circle cx="1150" cy="300" r="13" fill="#17142e"/>
-        <text class="t" x="1150" y="305" font-size="14" font-weight="800" text-anchor="middle" style="fill:#ffd23f">5</text>
-        <!-- the steps -->
-        <rect x="30" y="900" width="1150" height="146" fill="#ffffff" stroke="#17142e" stroke-width="2"/>
-        <text class="t" x="46" y="924" font-size="13" font-weight="800" text-anchor="start" style="fill:#17142e">INSTRUCTIONS</text>
-        <text class="t" x="1164" y="924" font-size="11.5" font-weight="600" text-anchor="end" style="fill:#17142e">No counter, no money: the relay keeps both acceptors off until the counter answers.</text>
-        <circle cx="56" cy="948" r="9" fill="#17142e"/>
-        <text class="t" x="56" y="952" font-size="11" font-weight="800" text-anchor="middle" style="fill:#ffd23f">1</text>
-        <text class="t" x="74" y="952" font-size="12" font-weight="800" text-anchor="start" style="fill:#17142e">POWER</text>
-        <text class="t" x="196" y="952" font-size="12" font-weight="500" text-anchor="start" style="fill:#17142e">12 V supply V+ to every red 12V + tag, V− to every black 12V − tag.</text>
-        <circle cx="56" cy="968" r="9" fill="#17142e"/>
-        <text class="t" x="56" y="972" font-size="11" font-weight="800" text-anchor="middle" style="fill:#ffd23f">2</text>
-        <text class="t" x="74" y="972" font-size="12" font-weight="800" text-anchor="start" style="fill:#17142e">PULSES</text>
-        <text class="t" x="196" y="972" font-size="12" font-weight="500" text-anchor="start" style="fill:#17142e">Coin slot COIN → optocoupler IN1. Bill acceptor PULSE → IN2.</text>
-        <circle cx="56" cy="988" r="9" fill="#17142e"/>
-        <text class="t" x="56" y="992" font-size="11" font-weight="800" text-anchor="middle" style="fill:#ffd23f">3</text>
-        <text class="t" x="74" y="992" font-size="12" font-weight="800" text-anchor="start" style="fill:#17142e">BOARD PINS</text>
-        <text class="t" x="196" y="992" font-size="12" font-weight="500" text-anchor="start" style="fill:#17142e">Optocoupler VCC, GND, OUT1, OUT2 → pins 1, 9, 11, 13. Relay VCC, GND, IN1, IN2 → pins 2, 6, 16, 18.</text>
-        <circle cx="56" cy="1008" r="9" fill="#17142e"/>
-        <text class="t" x="56" y="1012" font-size="11" font-weight="800" text-anchor="middle" style="fill:#ffd23f">4</text>
-        <text class="t" x="74" y="1012" font-size="12" font-weight="800" text-anchor="start" style="fill:#17142e">RELAY</text>
-        <text class="t" x="196" y="1012" font-size="12" font-weight="500" text-anchor="start" style="fill:#17142e">CH1 switches the coin slot's 12 V. CH2 holds the bill acceptor's INHIBIT (check its datasheet for which level).</text>
-        <circle cx="56" cy="1028" r="9" fill="#17142e"/>
-        <text class="t" x="56" y="1032" font-size="11" font-weight="800" text-anchor="middle" style="fill:#ffd23f">5</text>
-        <text class="t" x="74" y="1032" font-size="12" font-weight="800" text-anchor="start" style="fill:#17142e">SCREEN, NETWORK</text>
-        <text class="t" x="196" y="1032" font-size="12" font-weight="500" text-anchor="start" style="fill:#17142e">Optional touch screen by HDMI + USB (or omit for headless — pay via Insert Coin on any PC). Network cable to the counter PC.</text>
-        </svg>
+
+    <div class="wiring-option">
+      <div class="wiring-option-head">
+        <h3>Option 1: With PC817 Optocoupler</h3>
+        <span class="opt-badge rec">Recommended · Isolated</span>
+      </div>
+      <div class="paper">
+        <img src="assets/wiring-paystation-diagram.jpg" alt="RapTech Central Pay Station Wiring Diagram (With PC817 Optocoupler): 12V supply, coin slot, bill acceptor, PC817 2-channel optocoupler isolation board, 2-channel 5V relay module, Orange Pi One 40-pin GPIO header, and optional touch screen" />
+      </div>
+      <div class="pros-cons">
+        <div class="pc-box pros">
+          <h4>Advantages</h4>
+          <ul>
+            <li><b>Full 12 V isolation:</b> protects the Orange Pi One's 3.3 V GPIO pins if a coin slot or bill acceptor shorts out or is miswired.</li>
+            <li><b>Works with any acceptor output:</b> safely handles open-collector, +5 V, or +12 V pulse lines from coin and bill validators.</li>
+            <li><b>Cleaner pulses on long wires:</b> reduces ghost coins caused by relay coil clicks and electrical noise.</li>
+          </ul>
+        </div>
+        <div class="pc-box cons">
+          <h4>Disadvantages</h4>
+          <ul>
+            <li><b>Extra part required:</b> adds a 2-channel PC817 optocoupler board (~₱30–₱50).</li>
+            <li><b>Slightly more wiring:</b> 4 extra jumper wires and a bit more mounting space inside the enclosure.</li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <p class="small credit">Wiring note: GPIO pin numbers are configurable in the Pay Station admin page; omit the touch screen for headless mode. Photos, cropped, resized and cut out from their backgrounds (edited copies shared under the same licence): <a href="https://commons.wikimedia.org/wiki/File:Heytec_technology_12_V_power_supply_for_LEDs.jpg">12 V supply</a> by Ypsilon from Finland, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:CashCode_validator.jpg">bill acceptor</a> by MSDN.WhiteKnight, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:SRD-05VDC-SL-C_5V_one-channel_relay_module.jpg">relay</a> by Suyash Dwivedi, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Orange_Pi_plus2e.jpg">Orange Pi</a> by Bajolagua, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Touch_Display_2.jpg">touch screen</a> and <a href="https://www.flickr.com/photos/41898857@N04/8467754927">coin acceptor</a> by SparkFun Electronics, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
+
+    <div class="wiring-option">
+      <div class="wiring-option-head">
+        <h3>Option 2: Without Optocoupler (Direct Wiring)</h3>
+        <span class="opt-badge alt">Budget · Open-Collector Only</span>
+      </div>
+      <div class="paper">
+        <img src="assets/wiring-paystation-direct-diagram.jpg" alt="RapTech Central Pay Station Direct Wiring Diagram (Without Optocoupler): 12V supply with common GND to Orange Pi One Pin 9, open-collector coin and bill pulse wires directly to Pins 11 and 13, 2-channel 5V relay to Pins 2, 6, 16, 18, and optional touch screen" />
+      </div>
+      <div class="pros-cons">
+        <div class="pc-box pros">
+          <h4>Advantages</h4>
+          <ul>
+            <li><b>Fewer parts &amp; lower cost:</b> no optocoupler board needed — wires just like standard PisoWiFi Orange Pi builds.</li>
+            <li><b>Faster to assemble:</b> coin and bill pulse wires plug straight into Orange Pi Pins 11 and 13 (with internal <b>pull-up</b> enabled).</li>
+            <li><b>Compact inside small boxes:</b> less clutter when reusing an existing coin box.</li>
+          </ul>
+        </div>
+        <div class="pc-box cons">
+          <h4>Disadvantages</h4>
+          <ul>
+            <li><b>Multimeter check mandatory:</b> pulse wires must read <b>0 V (open-collector)</b> before connecting — a +5 V or +12 V pulse line will burn the Orange Pi GPIO.</li>
+            <li><b>No fault isolation:</b> shares a common ground with 12 V, so a shorted acceptor or wiring mistake can damage the board.</li>
+            <li><b>More sensitive to noise:</b> long unshielded wires near the relay may need an extra 10 kΩ pull-up resistor to 3.3 V to prevent ghost pulses.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="small credit">Wiring note: GPIO pin numbers are configurable in the Pay Station admin page; omit the touch screen for headless mode. Photos, cropped, resized and cut out from their backgrounds (edited copies shared under the same licence): <a href="https://commons.wikimedia.org/wiki/File:Heytec_technology_12_V_power_supply_for_LEDs.jpg">12 V supply</a> by Ypsilon from Finland, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:CashCode_validator.jpg">bill acceptor</a> by MSDN.WhiteKnight, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:SRD-05VDC-SL-C_5V_one-channel_relay_module.jpg">relay</a> by Suyash Dwivedi, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Top_view_of_an_Orange_Pi_One_single-board_computer.jpg">Orange Pi One</a> by Profpcde, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Touch_Display_2.jpg">touch screen</a> and <a href="https://www.flickr.com/photos/41898857@N04/8467754927">coin acceptor</a> by SparkFun Electronics, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
   </div>
 </section>
 <!-- /pay station wiring -->
