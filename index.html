@@ -184,6 +184,7 @@ section { padding: 72px 0; }
 .opt-badge { display: inline-block; font: 700 11.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
 .opt-badge.rec { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); }
 .opt-badge.alt { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.45); }
+.opt-badge.min { background: rgba(219, 39, 119, 0.16); color: #f472b6; border: 1px solid rgba(244, 114, 182, 0.45); }
 .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .pc-box { background: var(--panel); border: 1px solid var(--line-bright); border-radius: 14px; padding: 16px 20px; }
 .pc-box.pros { border-top: 3px solid #10b981; }
@@ -595,7 +596,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="section-head">
       <span class="eyebrow">Installer's guide · Orange Pi / Raspberry Pi</span>
       <h2>Wiring the pay station</h2>
-      <p class="lead">One box at the counter with a coin slot and a bill acceptor, with a two-channel relay switching each acceptor on only while a turn is open. Choose <b>with an optocoupler</b> (recommended for full 12 V protection) or <b>without an optocoupler</b> (simpler direct open-collector wiring). <b>The touch screen is optional</b> — leave it off for a low-cost headless box driven from each PC's <b>Insert Coin</b> button.</p>
+      <p class="lead">One box at the counter with a coin slot and a bill acceptor. Choose from three wiring setups — <b>with an optocoupler &amp; relay</b> (safest, full 12 V isolation), <b>direct with relay</b> (no optocoupler), or <b>no relay at all</b> (using the coin slot's built-in <b>SET</b> pin). <b>The touch screen is optional</b> — leave it off for a low-cost headless box driven from each PC's <b>Insert Coin</b> button.</p>
     </div>
 
     <div class="wiring-option">
@@ -648,6 +649,34 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><b>Multimeter check mandatory:</b> pulse wires must read <b>0 V (open-collector)</b> before connecting — a +5 V or +12 V pulse line will burn the Orange Pi GPIO.</li>
             <li><b>No fault isolation:</b> shares a common ground with 12 V, so a shorted acceptor or wiring mistake can damage the board.</li>
             <li><b>More sensitive to noise:</b> long unshielded wires near the relay may need an extra 10 kΩ pull-up resistor to 3.3 V to prevent ghost pulses.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="wiring-option">
+      <div class="wiring-option-head">
+        <h3>Option 3: No Relay &amp; No Optocoupler (Coin Slot SET Pin)</h3>
+        <span class="opt-badge min">Ultra-Minimal · 5 GPIO Pins</span>
+      </div>
+      <div class="paper">
+        <img src="assets/wiring-paystation-norelay-diagram.jpg" alt="RapTech Central Pay Station No-Relay Wiring Diagram (Coin Slot SET Pin): 12V supply with common GND to Orange Pi One Pin 9, direct coin and bill pulses to Pins 11 and 13, coin slot SET upper (+) pin to Pin 16, bill acceptor INHIBIT to Pin 18, and optional touch screen" />
+      </div>
+      <div class="pros-cons">
+        <div class="pc-box pros">
+          <h4>Advantages</h4>
+          <ul>
+            <li><b>Lowest cost &amp; fewest parts:</b> zero relay module and zero optocoupler board — only <b>5 GPIO wires</b> to the Orange Pi One.</li>
+            <li><b>Silent &amp; zero mechanical wear:</b> no clicking relays, no contacts to wear out, and no relay coil EMI spikes.</li>
+            <li><b>Instant coin acceptance:</b> acceptors stay powered on 12 V, so there is no 1–2 s power-on boot delay when a turn opens.</li>
+          </ul>
+        </div>
+        <div class="pc-box cons">
+          <h4>Disadvantages</h4>
+          <ul>
+            <li><b>Requires a coin slot with a working SET / inhibit pin:</b> only works on coin acceptors that expose a 2-pin <b>SET (+)</b> inhibit header (e.g., CH-923 / CH-926 / Allan).</li>
+            <li><b>Strict multimeter check (≤ 3.3 V):</b> verify <b>0 V</b> on pulse wires and <b>≤ 3.3 V</b> on <b>SET (+)</b> &amp; <b>INHIBIT</b> — if <b>SET (+)</b> reads +5 V, add a 2N2222 NPN transistor + 1 kΩ resistor or use a relay option.</li>
+            <li><b>No 12 V fault isolation:</b> acceptors stay lit while idle (still rejecting coins when locked) and share ground with the Orange Pi.</li>
           </ul>
         </div>
       </div>
